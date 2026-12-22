@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -27,12 +27,14 @@
     <!-- Kestrel: serves the phone page and receives frames over WebSocket -->
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
-    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
   </ItemGroup>
 
-  <!-- DirectML's debug layer is for development only; users never need it. -->
+  <!-- DirectML's debug layer and the native symbol/import files are for development only:
+       users never need them (about 12 MB). -->
   <Target Name="DropDirectMLDebugLayer" AfterTargets="Build;Publish">
     <Delete Files="$(OutDir)DirectML.Debug.dll;$(PublishDir)DirectML.Debug.dll" />
+    <Delete Files="$(PublishDir)DirectML.pdb;$(PublishDir)DirectML.Debug.pdb;$(PublishDir)onnxruntime.lib" />
   </Target>
 
   <ItemGroup>

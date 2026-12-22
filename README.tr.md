@@ -20,7 +20,7 @@
   <a href="https://github.com/Cafu1107/kadraj/releases/latest"><img src="https://img.shields.io/github/v/release/Cafu1107/kadraj?color=FF5A36" alt="Son sürüm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0-blue" alt="GPL-3.0"></a>
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows11&logoColor=white" alt="Windows 11">
-  <img src="https://img.shields.io/badge/.NET-9-512BD4?logo=dotnet&logoColor=white" alt=".NET 9">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
@@ -148,14 +148,14 @@ Kamerayı kaldırmak için `Kadraj.exe --uninstall-camera` komutunu yönetici ol
 <details>
 <summary>Derleme, çalıştırma ve proje yapısı</summary>
 
-**Gerekenler:** Windows 11, *C++ ile masaüstü geliştirme* iş yüküyle Visual Studio 2022 (MSVC + Windows 11 SDK), .NET 9 SDK.
+**Gerekenler:** Windows 11, *C++ ile masaüstü geliştirme* iş yüküyle Visual Studio 2022 (MSVC + Windows 11 SDK), .NET 10 SDK (or newer).
 
 ```powershell
 .\build.ps1            # debug derleme: C++ kamera + uygulama
 .\build.ps1 -Publish   # artifacts\ içine kendi kendine yeten sürüm (zip + .sha256)
 ```
 
-Derledikten sonra `src\Kadraj.App\bin\Debug\net9.0-windows\Kadraj.exe`'yi çalıştır ve *Kamerayı kur*'a tıkla (`KadrajCamera.dll`'i `C:\Program Files\Kadraj`'a kopyalar ve kaydeder).
+Derledikten sonra `src\Kadraj.App\bin\Debug\net10.0-windows\Kadraj.exe`'yi çalıştır ve *Kamerayı kur*'a tıkla (`KadrajCamera.dll`'i `C:\Program Files\Kadraj`'a kopyalar ve kaydeder).
 
 | Klasör | İçinde ne var |
 |---|---|

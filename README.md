@@ -20,7 +20,7 @@
   <a href="https://github.com/Cafu1107/kadraj/releases/latest"><img src="https://img.shields.io/github/v/release/Cafu1107/kadraj?color=FF5A36" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows11&logoColor=white" alt="Windows 11">
-  <img src="https://img.shields.io/badge/.NET-9-512BD4?logo=dotnet&logoColor=white" alt=".NET 9">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
@@ -148,14 +148,14 @@ Set the environment variable `KADRAJ_LANG=en` (or `tr`). The phone page follows 
 <details>
 <summary>Build, run and project layout</summary>
 
-**Requirements:** Windows 11, Visual Studio 2022 with *Desktop development with C++* (MSVC + Windows 11 SDK), .NET 9 SDK.
+**Requirements:** Windows 11, Visual Studio 2022 with *Desktop development with C++* (MSVC + Windows 11 SDK), .NET 10 SDK (or newer).
 
 ```powershell
 .\build.ps1            # debug build: C++ camera + app
 .\build.ps1 -Publish   # self-contained release in artifacts\ (zip + .sha256)
 ```
 
-After building, run `src\Kadraj.App\bin\Debug\net9.0-windows\Kadraj.exe` and click *Install camera* (it copies `KadrajCamera.dll` to `C:\Program Files\Kadraj` and registers it).
+After building, run `src\Kadraj.App\bin\Debug\net10.0-windows\Kadraj.exe` and click *Install camera* (it copies `KadrajCamera.dll` to `C:\Program Files\Kadraj` and registers it).
 
 | Path | What's inside |
 |---|---|

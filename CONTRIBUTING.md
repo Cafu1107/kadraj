@@ -15,7 +15,7 @@ Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## Building
 
-See *For developers* in the [README](README.md#for-developers). In short: Visual Studio 2022 with the C++ workload, the .NET 9 SDK, then `.\build.ps1`.
+See *For developers* in the [README](README.md#for-developers). In short: Visual Studio 2022 with the C++ workload, the .NET 10 SDK (or newer), then `.\build.ps1`.
 
 ## Pull requests
 

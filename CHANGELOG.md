@@ -2,6 +2,13 @@
 
 All notable changes to Kadraj are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Runs on **.NET 10** (long-term support until November 2028) instead of .NET 9, whose support ends in November 2026. The download still includes the runtime, so nothing extra needs installing.
+- The download is about 12 MB smaller: DirectML's debug symbols and ONNX Runtime's import library are no longer included.
+- QRCoder 1.10.0.
+
 ## [1.0.0] - 2026-09-30
 
 First public release.
