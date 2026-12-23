@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cafu1107/kadraj/releases/latest/download/Kadraj-win-x64.zip"><img src="https://img.shields.io/badge/%C4%B0ndir-Windows%20x64-FF5A36?style=for-the-badge&logo=windows&logoColor=white" alt="Windows için indir"></a>
+  <a href="https://github.com/cankaragoz11/kadraj/releases/latest/download/Kadraj-win-x64.zip"><img src="https://img.shields.io/badge/%C4%B0ndir-Windows%20x64-FF5A36?style=for-the-badge&logo=windows&logoColor=white" alt="Windows için indir"></a>
   &nbsp;
-  <a href="https://cafu1107.github.io/kadraj/"><img src="https://img.shields.io/badge/Web%20sitesi-cafu1107.github.io%2Fkadraj-1f2125?style=for-the-badge" alt="Web sitesi"></a>
+  <a href="https://cankaragoz11.github.io/kadraj/"><img src="https://img.shields.io/badge/Web%20sitesi-cankaragoz11.github.io%2Fkadraj-1f2125?style=for-the-badge" alt="Web sitesi"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cafu1107/kadraj/actions/workflows/ci.yml"><img src="https://github.com/Cafu1107/kadraj/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Cafu1107/kadraj/releases/latest"><img src="https://img.shields.io/github/v/release/Cafu1107/kadraj?color=FF5A36" alt="Son sürüm"></a>
+  <a href="https://github.com/cankaragoz11/kadraj/actions/workflows/ci.yml"><img src="https://github.com/cankaragoz11/kadraj/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/cankaragoz11/kadraj/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/kadraj?color=FF5A36" alt="Son sürüm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0-blue" alt="GPL-3.0"></a>
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows11&logoColor=white" alt="Windows 11">
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
@@ -52,7 +52,7 @@ Telefonunun kamerası dizüstü bilgisayarınkinden çok daha iyi. Kadraj onu bi
 
 ## Hızlı başlangıç
 
-1. [`Kadraj-win-x64.zip`](https://github.com/Cafu1107/kadraj/releases/latest/download/Kadraj-win-x64.zip) dosyasını **indir**, istediğin yere çıkar ve **`Kadraj.exe`**'yi çalıştır. Başka bir şey kurmana gerek yok.
+1. [`Kadraj-win-x64.zip`](https://github.com/cankaragoz11/kadraj/releases/latest/download/Kadraj-win-x64.zip) dosyasını **indir**, istediğin yere çıkar ve **`Kadraj.exe`**'yi çalıştır. Başka bir şey kurmana gerek yok.
 2. *Sanal kamera* bölümündeki **Kamerayı kur** düğmesine bir kez tıkla. Windows izin ister; bu adım kamerayı sisteme tanıtır.
 3. Telefonunu **aynı Wi-Fi**'a bağla, QR kodu okut ve **Başlat**'a dokun. Görüşme uygulamasında kamera olarak **Kadraj**'ı seç.
 
@@ -174,7 +174,7 @@ Sürümler, `v*` etiketi gönderildiğinde GitHub Actions tarafından derlenir (
 - Aynı anda iki telefon (resim içinde resim)
 - Düzgün bir kurulum programı ve kod imzası
 
-Fikirler ve hata bildirimleri [Issues](https://github.com/Cafu1107/kadraj/issues) sayfasına. Ayrıntılar için [CONTRIBUTING.md](CONTRIBUTING.md).
+Fikirler ve hata bildirimleri [Issues](https://github.com/cankaragoz11/kadraj/issues) sayfasına. Ayrıntılar için [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lisans
 

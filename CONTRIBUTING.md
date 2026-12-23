@@ -4,7 +4,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 
 ## Reporting a bug
 
-Open an [issue](https://github.com/Cafu1107/kadraj/issues/new/choose) using the bug template. The most useful details:
+Open an [issue](https://github.com/cankaragoz11/kadraj/issues/new/choose) using the bug template. The most useful details:
 
 - Kadraj version (shown next to the title), Windows version, and GPU if the background feature is involved
 - Phone model and browser

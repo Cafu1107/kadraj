@@ -5,7 +5,7 @@ Kadraj handles a live camera feed, so security reports are taken seriously.
 ## Reporting a vulnerability
 
 Please **don't open a public issue**. Use GitHub's private reporting instead:
-**[Report a vulnerability](https://github.com/Cafu1107/kadraj/security/advisories/new)**.
+**[Report a vulnerability](https://github.com/cankaragoz11/kadraj/security/advisories/new)**.
 
 Include what an attacker can do, the steps to reproduce, and the Kadraj version. You'll get a reply as soon as possible, and credit in the release notes if you'd like.
 

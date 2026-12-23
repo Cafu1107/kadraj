@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cafu1107/kadraj/releases/latest/download/Kadraj-win-x64.zip"><img src="https://img.shields.io/badge/Download-Windows%20x64-FF5A36?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/cankaragoz11/kadraj/releases/latest/download/Kadraj-win-x64.zip"><img src="https://img.shields.io/badge/Download-Windows%20x64-FF5A36?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://cafu1107.github.io/kadraj/"><img src="https://img.shields.io/badge/Website-cafu1107.github.io%2Fkadraj-1f2125?style=for-the-badge" alt="Website"></a>
+  <a href="https://cankaragoz11.github.io/kadraj/"><img src="https://img.shields.io/badge/Website-cankaragoz11.github.io%2Fkadraj-1f2125?style=for-the-badge" alt="Website"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cafu1107/kadraj/actions/workflows/ci.yml"><img src="https://github.com/Cafu1107/kadraj/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Cafu1107/kadraj/releases/latest"><img src="https://img.shields.io/github/v/release/Cafu1107/kadraj?color=FF5A36" alt="Latest release"></a>
+  <a href="https://github.com/cankaragoz11/kadraj/actions/workflows/ci.yml"><img src="https://github.com/cankaragoz11/kadraj/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/cankaragoz11/kadraj/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/kadraj?color=FF5A36" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows11&logoColor=white" alt="Windows 11">
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
@@ -52,7 +52,7 @@ Your phone's camera is much better than the one in your laptop. Kadraj lets you 
 
 ## Quick start
 
-1. **Download** [`Kadraj-win-x64.zip`](https://github.com/Cafu1107/kadraj/releases/latest/download/Kadraj-win-x64.zip), extract it anywhere and run **`Kadraj.exe`**. Nothing else to install.
+1. **Download** [`Kadraj-win-x64.zip`](https://github.com/cankaragoz11/kadraj/releases/latest/download/Kadraj-win-x64.zip), extract it anywhere and run **`Kadraj.exe`**. Nothing else to install.
 2. Click **Install camera** once, under *Virtual camera*. Windows asks for permission; this registers the camera.
 3. Put your phone on the **same Wi-Fi**, scan the QR code and tap **Start**. In your meeting app, choose **Kadraj** as the camera.
 
@@ -177,7 +177,7 @@ Releases are built by GitHub Actions when a `v*` tag is pushed (`.github/workflo
 - Two phones at once (picture-in-picture)
 - A proper installer and code signing
 
-Ideas and bug reports are welcome in [Issues](https://github.com/Cafu1107/kadraj/issues). See [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas and bug reports are welcome in [Issues](https://github.com/cankaragoz11/kadraj/issues). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -37,5 +37,5 @@ First public release.
 - Camera frames pass through memory only the user, SYSTEM and the camera service can open.
 - The elevated camera setup runs system tools by full path.
 
-[1.1.0]: https://github.com/Cafu1107/kadraj/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/Cafu1107/kadraj/releases/tag/v1.0.0
+[1.1.0]: https://github.com/cankaragoz11/kadraj/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/cankaragoz11/kadraj/releases/tag/v1.0.0

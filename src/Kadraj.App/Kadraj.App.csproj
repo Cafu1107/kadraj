@@ -10,7 +10,7 @@
     <AssemblyName>Kadraj</AssemblyName>
     <Version>1.1.0</Version>
     <Authors>Cafu1107</Authors>
-    <Copyright>Copyright © 2026 Cafu1107 · GPL-3.0</Copyright>
+    <Copyright>Copyright © 2026 cankaragoz11 · GPL-3.0</Copyright>
     <Product>Kadraj</Product>
     <ApplicationIcon>Assets\kadraj.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
