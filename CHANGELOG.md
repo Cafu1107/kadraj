@@ -4,6 +4,8 @@ All notable changes to Kadraj are listed here. Versions follow [Semantic Version
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
 ### Added
 - **Green screen** background: a pure green that filters never tint, ready to key out in OBS or a video editor.
 - **Brighten dark rooms:** lifts the picture when there isn't enough light and leaves a bright room alone. The change is gradual, so the picture doesn't pump.
@@ -35,4 +37,5 @@ First public release.
 - Camera frames pass through memory only the user, SYSTEM and the camera service can open.
 - The elevated camera setup runs system tools by full path.
 
+[1.1.0]: https://github.com/Cafu1107/kadraj/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Cafu1107/kadraj/releases/tag/v1.0.0
