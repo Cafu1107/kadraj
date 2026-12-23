@@ -18,6 +18,7 @@ public sealed unsafe class BackgroundReplacer
         ("blur", "Blur", "Bulanık"),
         ("studio", "Studio", "Stüdyo"),
         ("sunset", "Sunset", "Gün batımı"),
+        ("green", "Green screen", "Yeşil perde"),
     ];
 
     (string Mode, string? Image, int Width, int Height) _backdropKey;
@@ -236,6 +237,11 @@ public sealed unsafe class BackgroundReplacer
                     dc.DrawRectangle(new LinearGradientBrush(
                         [new GradientStop(Color.FromRgb(0xFF, 0xB3, 0x6B), 0), new GradientStop(Color.FromRgb(0xFF, 0x6F, 0x7D), 0.5), new GradientStop(Color.FromRgb(0x6C, 0x5C, 0xE7), 1)],
                         new Point(0, 0), new Point(1, 1)), null, full);
+                    break;
+
+                case "green":
+                    // Pure green: the default key colour in OBS and most editors.
+                    dc.DrawRectangle(Brushes.Lime, null, full);
                     break;
 
                 case "image":

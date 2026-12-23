@@ -110,6 +110,66 @@ public class CompositorTests
     }
 }
 
+public class LowLightTests
+{
+    static VideoFrame Grey(byte level, int width = 64, int height = 32)
+    {
+        var frame = new VideoFrame();
+        frame.Resize(width, height);
+        Array.Fill(frame.Pixels, level);
+        return frame;
+    }
+
+    [Fact]
+    public void A_bright_picture_is_left_alone() => Assert.Null(new LowLight().Update(Grey(130)));
+
+    [Fact]
+    public void A_dark_picture_is_lifted_without_touching_black_or_white()
+    {
+        var curve = new LowLight().Update(Grey(40))!;
+        Assert.InRange(curve[40], 95, 115);
+        Assert.Equal(0, curve[0]);
+        Assert.Equal(255, curve[255]);
+    }
+
+    [Fact]
+    public void The_boost_has_a_limit() => Assert.Equal(0.5, LowLight.GammaFor(0.001));
+
+    [Fact]
+    public void Light_changes_come_in_gradually()
+    {
+        var light = new LowLight();
+        var before = light.Update(Grey(40))![100];
+        var next = light.Update(Grey(200))![100];
+        Assert.InRange(before - next, 0, 8);
+        for (int i = 0; i < 200; i++) light.Update(Grey(200));
+        Assert.Null(light.Update(Grey(200)));
+    }
+
+    [Fact]
+    public void Black_bars_do_not_count_as_darkness()
+    {
+        var frame = Grey(130);
+        for (int y = 0; y < frame.Height; y++) Array.Clear(frame.Pixels, y * frame.Stride, frame.Stride * 2 / 3);
+        Assert.Null(new LowLight().Update(frame));
+    }
+
+    [Fact]
+    public void The_compositor_brightens_only_when_asked()
+    {
+        var pixels = Enumerable.Repeat(0xFF282828u, 16 * 16).ToArray();
+        var source = BitmapSource.Create(16, 16, 96, 96, PixelFormats.Bgra32, null, pixels, 64);
+        Assert.Equal(40, new Compositor(new EffectSettings(), new Segmenter()).Compose(source, 16, 16).Pixels[0]);
+
+        var compositor = new Compositor(new EffectSettings { LowLight = true }, new Segmenter());
+        Assert.InRange(compositor.Compose(source, 16, 16).Pixels[0], 95, 115);
+        compositor.Settings = new EffectSettings { LowLight = true, Filter = "mono" };
+        Assert.InRange(compositor.Compose(source, 16, 16).Pixels[0], 95, 115);
+        compositor.Settings = new EffectSettings();
+        Assert.Equal(40, compositor.Compose(source, 16, 16).Pixels[0]);
+    }
+}
+
 public class BackgroundReplacerTests
 {
     /// <summary>A grey room with a person (mask 255) in the left half.</summary>
@@ -135,6 +195,14 @@ public class BackgroundReplacerTests
             int right = 16 * frame.Stride + 60 * 4;
             Assert.False(frame.Pixels[right] == 120 && frame.Pixels[right + 1] == 120 && frame.Pixels[right + 2] == 120, id);
         }
+    }
+
+    [Fact]
+    public void The_green_screen_is_pure_green()
+    {
+        var (frame, mask) = Scene();
+        new BackgroundReplacer().Apply(frame, new EffectSettings { Background = "green" }, mask);
+        Assert.Equal(0xFF00FF00, BitConverter.ToUInt32(frame.Pixels, 60 * 4) | 0xFF000000);
     }
 
     [Fact]

@@ -4,6 +4,11 @@ All notable changes to Kadraj are listed here. Versions follow [Semantic Version
 
 ## [Unreleased]
 
+### Added
+- **Green screen** background: a pure green that filters never tint, ready to key out in OBS or a video editor.
+- **Brighten dark rooms:** lifts the picture when there isn't enough light and leaves a bright room alone. The change is gradual, so the picture doesn't pump.
+- Unit tests for the effects, the local-network rule, the certificate and the phone page's policy; CI runs them.
+
 ### Changed
 - Runs on **.NET 10** (long-term support until November 2028) instead of .NET 9, whose support ends in November 2026. The download still includes the runtime, so nothing extra needs installing.
 - The download is about 12 MB smaller: DirectML's debug symbols and ONNX Runtime's import library are no longer included.

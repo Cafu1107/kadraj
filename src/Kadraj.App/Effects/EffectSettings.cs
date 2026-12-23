@@ -10,6 +10,7 @@ public sealed record EffectSettings
     public double Brightness { get; init; }  // -1..1
     public double Contrast { get; init; }    // -1..1
     public double Saturation { get; init; }  // -1..1
+    public bool LowLight { get; init; }      // brighten dark rooms automatically
 
     public string Frame { get; init; } = "none";
     public string? CustomFramePath { get; init; }
@@ -19,7 +20,7 @@ public sealed record EffectSettings
     public string Name { get; init; } = "";
     public string Title { get; init; } = "";
 
-    public string Background { get; init; } = "none";  // none, blur, studio, sunset, image
+    public string Background { get; init; } = "none";  // none, blur, studio, sunset, green, image
     public double BlurStrength { get; init; } = 0.6;    // 0..1
     public string? BackgroundImagePath { get; init; }
 

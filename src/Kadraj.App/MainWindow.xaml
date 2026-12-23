@@ -167,6 +167,7 @@
                             <TextBlock x:Name="SaturationLabel" Grid.Row="2" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,14,0" />
                             <Slider x:Name="SaturationSlider" Grid.Row="2" Grid.Column="1" Style="{StaticResource LevelSlider}" ValueChanged="Adjustment_Changed" />
                         </Grid>
+                        <CheckBox x:Name="LowLightSwitch" Style="{StaticResource Switch}" Margin="0,10,0,0" Click="Image_Changed" />
 
                         <TextBlock x:Name="FrameTitle" Style="{StaticResource SectionTitle}" />
                         <WrapPanel x:Name="FrameChips" />

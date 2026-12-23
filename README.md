@@ -41,8 +41,8 @@ Your phone's camera is much better than the one in your laptop. Kadraj lets you 
 
 | 📱 Connect | 🧠 Background | 🎨 Look |
 |---|---|---|
-| Same Wi-Fi, scan a QR code, done | **Blur**, **Studio**, **Sunset** or **your own picture** | 8 filters: Vivid, Warm, Cool, Cinematic, Vintage, B&W, Noir… |
-| Front / back camera, 720p or 1080p | Robust Video Matting on your GPU, about 15 ms per frame | Brightness, contrast and saturation sliders |
+| Same Wi-Fi, scan a QR code, done | **Blur**, **Studio**, **Sunset**, **Green screen** or **your own picture** | 8 filters: Vivid, Warm, Cool, Cinematic, Vintage, B&W, Noir… |
+| Front / back camera, 720p or 1080p | Robust Video Matting on your GPU, about 15 ms per frame | Brightness, contrast, saturation, automatic low-light boost |
 | Flashlight button on phones that have one | Falls back to the CPU when there's no suitable GPU | **Frames:** Minimal, Polaroid, Film, Neon, Viewfinder, or your own PNG |
 | Screen stays awake while streaming | Colour clean-up on hair edges | **Name tag** (name + title), mirror, fill or fit |
 

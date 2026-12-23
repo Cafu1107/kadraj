@@ -128,6 +128,7 @@ public partial class MainWindow : Window
         NameTagSwitch.IsChecked = _effects.ShowNameTag;
         NameBox.Text = _effects.Name;
         TitleBox.Text = _effects.Title;
+        LowLightSwitch.IsChecked = _effects.LowLight;
         MirrorSwitch.IsChecked = _effects.Mirror;
         FillSwitch.IsChecked = _effects.Fill;
 
@@ -294,7 +295,12 @@ public partial class MainWindow : Window
     void Image_Changed(object sender, RoutedEventArgs e)
     {
         if (_loadingEffects || _compositor is null) return;
-        ApplyEffects(_effects with { Mirror = MirrorSwitch.IsChecked == true, Fill = FillSwitch.IsChecked == true });
+        ApplyEffects(_effects with
+        {
+            LowLight = LowLightSwitch.IsChecked == true,
+            Mirror = MirrorSwitch.IsChecked == true,
+            Fill = FillSwitch.IsChecked == true,
+        });
     }
 
     void Tab_Checked(object sender, RoutedEventArgs e)
@@ -337,6 +343,9 @@ public partial class MainWindow : Window
         BrightnessLabel.Text = L.T("Brightness", "Parlaklık");
         ContrastLabel.Text = L.T("Contrast", "Kontrast");
         SaturationLabel.Text = L.T("Saturation", "Doygunluk");
+        LowLightSwitch.Content = L.T("Brighten dark rooms", "Karanlık odayı aydınlat");
+        LowLightSwitch.ToolTip = L.T("Lifts the picture when there isn't enough light. Changes nothing in a bright room.",
+                                     "Işık yetersizse görüntüyü açar. Aydınlık odada hiçbir şeyi değiştirmez.");
         FrameTitle.Text = L.T("Frame", "Çerçeve");
         NameTagTitle.Text = L.T("Name tag", "İsim etiketi");
         NameTagSwitch.Content = L.T("Show", "Göster");

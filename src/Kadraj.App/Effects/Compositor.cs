@@ -21,6 +21,10 @@ public sealed unsafe class Compositor
     volatile EffectSettings _settings;
     EffectSettings? _filterFor;
     ColorFilter _filter;
+    readonly LowLight _lowLight = new();
+    byte[]? _curve;
+    ColorFilter _look; // _filter with the low-light curve built in
+    static readonly ColorFilter Untouched = ColorFilter.Create(new EffectSettings());
     EffectSettings? _overlayFor;
     Overlay? _overlay;
 
@@ -28,7 +32,7 @@ public sealed unsafe class Compositor
     {
         _settings = settings;
         _segmenter = segmenter;
-        _filter = ColorFilter.Create(settings);
+        _filter = _look = ColorFilter.Create(settings);
     }
 
     public EffectSettings Settings
@@ -45,6 +49,7 @@ public sealed unsafe class Compositor
         {
             _filter = ColorFilter.Create(s);
             _filterFor = s;
+            _look = _curve is null ? _filter : _filter.After(_curve);
         }
         if (!ReferenceEquals(s, _overlayFor) || _overlay is { } o && (o.Width != width || o.Height != height))
         {
@@ -56,6 +61,17 @@ public sealed unsafe class Compositor
         frame.Resize(width, height);
         Place(source, frame, s.Fill);
 
+        if (!s.LowLight) _lowLight.Reset();
+        var curve = s.LowLight ? _lowLight.Update(frame) : null;
+        if (!ReferenceEquals(curve, _curve))
+        {
+            _curve = curve;
+            _look = curve is null ? _filter : _filter.After(curve);
+        }
+
+        // A green screen has to stay exactly green to be keyed out, so it goes in after the filter.
+        bool green = s.Background == "green";
+
         // Background first, on the raw image the mask was computed from; filters then treat
         // person and new background alike, so they look like one picture.
         if (s.Background != "none")
@@ -64,10 +80,11 @@ public sealed unsafe class Compositor
             // On a GPU the mask for this very frame is ready within ~15 ms: wait for it so the cut-out
             // lines up during movement. On a CPU keep the frame rate and use the newest mask instead.
             var mask = _segmenter.OnGpu ? _segmenter.WaitForMask(ticket, 30) : _segmenter.LatestMask;
+            if (green) Process(frame, _look, false, null);
             if (mask is not null) _background.Apply(frame, s, mask);
         }
 
-        Process(frame, _filter, s.Mirror, _overlay);
+        Process(frame, green ? Untouched : _look, s.Mirror, _overlay);
         return frame;
     }
 

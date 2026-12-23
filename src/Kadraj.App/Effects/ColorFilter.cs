@@ -46,6 +46,20 @@ public sealed class ColorFilter
         IsIdentity = identity && Saturation == 256;
     }
 
+    ColorFilter(ColorFilter look, byte[] first)
+    {
+        for (int i = 0; i < 256; i++)
+        {
+            R[i] = look.R[first[i]];
+            G[i] = look.G[first[i]];
+            B[i] = look.B[first[i]];
+        }
+        Saturation = look.Saturation;
+    }
+
+    /// <summary>This look applied to a picture that went through <paramref name="curve"/> first, at no extra cost per pixel.</summary>
+    public ColorFilter After(byte[] curve) => new(this, curve);
+
     public static ColorFilter Create(EffectSettings s)
     {
         static double Id(double x) => x;
