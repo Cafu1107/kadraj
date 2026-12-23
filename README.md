@@ -155,6 +155,8 @@ Set the environment variable `KADRAJ_LANG=en` (or `tr`). The phone page follows 
 .\build.ps1 -Publish   # self-contained release in artifacts\ (zip + .sha256)
 ```
 
+Run the tests with `dotnet test tests/Kadraj.Tests`.
+
 After building, run `src\Kadraj.App\bin\Debug\net10.0-windows\Kadraj.exe` and click *Install camera* (it copies `KadrajCamera.dll` to `C:\Program Files\Kadraj` and registers it).
 
 | Path | What's inside |
@@ -163,6 +165,7 @@ After building, run `src\Kadraj.App\bin\Debug\net10.0-windows\Kadraj.exe` and cl
 | `src/Kadraj.App/Video` | JPEG decoding and the frame pipeline |
 | `src/Kadraj.App/Effects` | Compositor, RVM segmenter, backgrounds, filters, frames & name tag |
 | `src/Kadraj.App/Camera` | Virtual camera setup and the shared-memory frame writer |
+| `tests/Kadraj.Tests` | Unit tests: effects, network rules, certificates, page policy |
 | `src/Kadraj.Camera` | C++ Media Foundation media source that Frame Server loads |
 
 Releases are built by GitHub Actions when a `v*` tag is pushed (`.github/workflows/release.yml`).

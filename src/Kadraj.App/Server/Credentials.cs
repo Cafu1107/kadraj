@@ -50,10 +50,7 @@ public static class Credentials
             try
             {
                 var cert = X509CertificateLoader.LoadPkcs12(stored, null);
-                var san = cert.Extensions.OfType<X509SubjectAlternativeNameExtension>().FirstOrDefault();
-                var covered = san?.EnumerateIPAddresses().ToHashSet() ?? [];
-                if (cert.NotAfter > DateTime.Now.AddDays(30) && wanted.All(covered.Contains))
-                    return cert;
+                if (IsUsable(cert, wanted)) return cert;
                 cert.Dispose();
             }
             catch (CryptographicException)
@@ -62,12 +59,29 @@ public static class Credentials
             }
         }
 
+        var pfx = CreateCertificatePfx(wanted);
+        WriteProtected("https.bin", pfx);
+
+        // Reload from PFX: SslStream on Windows cannot use the ephemeral key CreateSelfSigned returns.
+        return X509CertificateLoader.LoadPkcs12(pfx, null);
+    }
+
+    /// <summary>Covers every address and stays valid for at least another month.</summary>
+    internal static bool IsUsable(X509Certificate2 cert, IReadOnlyCollection<IPAddress> addresses)
+    {
+        var san = cert.Extensions.OfType<X509SubjectAlternativeNameExtension>().FirstOrDefault();
+        var covered = san?.EnumerateIPAddresses().ToHashSet() ?? [];
+        return cert.NotAfter > DateTime.Now.AddDays(30) && addresses.All(covered.Contains);
+    }
+
+    internal static byte[] CreateCertificatePfx(IReadOnlyCollection<IPAddress> addresses)
+    {
         using var rsa = RSA.Create(2048);
         var request = new CertificateRequest("CN=Kadraj", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
 
         var sanBuilder = new SubjectAlternativeNameBuilder();
         sanBuilder.AddDnsName("localhost");
-        foreach (var ip in wanted) sanBuilder.AddIpAddress(ip);
+        foreach (var ip in addresses) sanBuilder.AddIpAddress(ip);
         request.CertificateExtensions.Add(sanBuilder.Build());
         request.CertificateExtensions.Add(new X509BasicConstraintsExtension(false, false, 0, false));
         request.CertificateExtensions.Add(new X509KeyUsageExtension(
@@ -77,11 +91,7 @@ public static class Credentials
 
         // iOS rejects TLS certificates valid for longer than ~825 days; stay well under.
         using var created = request.CreateSelfSigned(DateTimeOffset.Now.AddDays(-1), DateTimeOffset.Now.AddDays(365));
-        var pfx = created.Export(X509ContentType.Pfx);
-        WriteProtected("https.bin", pfx);
-
-        // Reload from PFX: SslStream on Windows cannot use the ephemeral key CreateSelfSigned returns.
-        return X509CertificateLoader.LoadPkcs12(pfx, null);
+        return created.Export(X509ContentType.Pfx);
     }
 
     /// <summary>Reads a DPAPI-protected file; a plaintext file from an older version is encrypted and removed.</summary>

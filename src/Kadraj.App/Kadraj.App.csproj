@@ -30,6 +30,10 @@
     <PackageReference Include="QRCoder" Version="1.10.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kadraj.Tests" />
+  </ItemGroup>
+
   <!-- DirectML's debug layer and the native symbol/import files are for development only:
        users never need them (about 12 MB). -->
   <Target Name="DropDirectMLDebugLayer" AfterTargets="Build;Publish">

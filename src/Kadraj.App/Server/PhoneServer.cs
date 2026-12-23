@@ -107,7 +107,7 @@ public sealed class PhoneServer
     /// Strict CSP for the phone page: only its own inline script and style (pinned by hash), and
     /// WebSocket back to this server. Nothing else may load or run.
     /// </summary>
-    static string BuildContentPolicy(string page)
+    internal static string BuildContentPolicy(string page)
     {
         static string Hash(string page, string tag)
         {
@@ -124,7 +124,7 @@ public sealed class PhoneServer
     }
 
     /// <summary>Loopback, private IPv4 ranges, IPv4 link-local, IPv6 link-local and unique-local.</summary>
-    static bool IsLocalNetwork(System.Net.IPAddress? ip)
+    internal static bool IsLocalNetwork(System.Net.IPAddress? ip)
     {
         if (ip is null) return false;
         if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4();
@@ -257,7 +257,7 @@ public sealed class PhoneServer
         }
     }
 
-    static string LoadPhonePage()
+    internal static string LoadPhonePage()
     {
         var assembly = Assembly.GetExecutingAssembly();
         var name = assembly.GetManifestResourceNames().Single(n => n.EndsWith("wwwroot.index.html", StringComparison.Ordinal));
